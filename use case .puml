@@ -1,0 +1,28 @@
+@startuml diagram de use case
+left to right direction
+skinparam PackageStyle rectangle
+
+actor "gerant" as G
+actor "aprenant" as A
+actor "coach" as C
+rectangle "gestion _cotisation"{
+    usecase "collecter les fonds" as cf
+    usecase "enregistrer paiement" as ep
+    usecase "relancer les retardataire" as rr
+    usecase "definir le montant fixe" as dm
+    usecase "ajouter aprenants" as aa
+    usecase "s'authentifier" as at
+    usecase "consulter son historique de paiement" as ch
+    usecase "creer une campagne ponctuelle"
+    
+
+    A=>ep
+    A=>dm
+    A=>rr
+    A=>cf
+    A=>at
+    A=>aa
+
+
+}
+@enduml

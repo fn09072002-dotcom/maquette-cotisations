@@ -1,0 +1,49 @@
+@startuml diagramme de classe 
+class "gerant"{
+    role 
+}
+
+
+
+class "apprenant"{
+    nomPrenom
+    id
+    email
+    motDePasse
+    telephone 
+    status
+    
+}
+
+
+
+class "coach"{
+    nomPrenom
+    id
+    email
+    motDePasse
+    telephone
+}
+
+
+class "campagne"{
+type
+dateDebut
+dateFin 
+}
+
+
+
+class "paiement"{
+datePaiement
+id
+montant
+}
+ apprenant <|-- gerant
+ gerant  "1" -- "0..*" campagne
+ campagne  "1" -- "0..*" paiement
+
+
+
+
+@enduml

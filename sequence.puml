@@ -1,0 +1,39 @@
+@startuml
+actor Gérant
+boundary "FrontController" as FC
+control "GerantController" as Ctrl
+control "NotificationService" as Notif
+entity "PaiementModel" as Model
+entity "SessionManager" as Session
+
+Gérant -> FC : accède au dashboard
+FC -> Ctrl : route vers GerantController
+
+Ctrl -> Model : verifierRetards(semaineCourante)
+Model -> Session : get('paiements')
+Session --> Model : historique des paiements
+
+Model -> Model : pour chaque apprenant :\nsi non payé après samedi 00h00 -> retard
+
+Model --> Ctrl : liste des retardataires
+
+alt retardataires détectés
+    Ctrl -> Notif : notifierRetard(retardataires)
+    Notif -> Session : set('notifications', notifs)
+    Session --> Notif : ok
+    Notif --> Ctrl : relances envoyées
+end
+
+Ctrl --> FC : dashboard (badges retard)
+FC --> Gérant : affiche dashboard mis à jour
+
+== Relance manuelle (optionnelle) ==
+Gérant -> FC : clique "relancer" sur un apprenant
+FC -> Ctrl : route vers GerantController
+Ctrl -> Notif : envoyerRelanceManuelle(apprenant)
+Notif -> Session : set('notifications', notifs)
+Session --> Notif : ok
+Notif --> Ctrl : relance envoyée
+Ctrl --> FC : confirmation
+FC --> Gérant : "Relance envoyée"
+@enduml

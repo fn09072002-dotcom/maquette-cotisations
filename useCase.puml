@@ -1,0 +1,39 @@
+@startuml diagram use case
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Gérant" as Gerant
+actor "Coach " as Coach
+actor "Apprenant" as Apprenant
+
+rectangle "Système de gestion des cotisations" {
+  usecase "Enregistrer un paiement" as ep
+  usecase "Créer une campagne ponctuelle" as cc
+  usecase "Gérer les apprenants (CRUD)" as ga
+  usecase "Relancer les retardataires" as rr
+  usecase "Auditer" as at
+  usecase "Consulter son historique" as ch
+ 
+  usecase "s'authentifier" as aut
+}
+
+Gerant --> ep
+Gerant --> cc
+Gerant --> ga
+Gerant --> rr
+
+
+Coach --> at
+at.>aut : <<include>>
+
+Apprenant --> ch
+
+
+' Gerant --> aut
+' Coach --> aut
+ch.>aut : <<include>>
+Apprenant<|--Gerant
+
+ep .> rr : <<extend>>
+' cc .> aut : <<include>>
+@enduml
