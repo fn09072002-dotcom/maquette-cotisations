@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion — Gestion des Cotisations</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone">
+    <div class="status-bar">
+      <span>10:11</span>
+      <span class="icons">📶 📡 🔋</span>
+    </div>
+    <div class="screen">
+      <div class="screen-header" style="margin-top:24px;">
+        <h1 style="font-size:24px;">CONNEXION</h1>
+      </div>
+      <p style="text-align:center; color:var(--text-muted); font-size:14px; margin-top:-10px;">
+        bienvenue&nbsp;! connectez vous à votre compte
+      </p>
+
+      <form action="#" onsubmit="return false;" style="margin-top:24px;">
+        <div class="field">
+          <input type="email" placeholder="email" required>
+        </div>
+        <div class="field">
+          <input type="password" placeholder="mot de passe" required>
+        </div>
+        <div style="text-align:right; margin-top:-10px; margin-bottom:24px;">
+          <a href="#" class="link-muted">mots de passe oublié ?</a>
+        </div>
+
+        <!-- Démo prototype : choix du profil pour illustrer les 3 parcours -->
+        <button type="button" class="btn btn-green" onclick="location.href='gerant/dashboard.html'">
+          se connecter
+        </button>
+      </form>
+
+      <div style="margin-top:28px; padding-top:18px; border-top:1px dashed var(--border);">
+        <p style="font-size:12px; color:var(--text-faint); text-align:center; margin:0 0 10px;">
+          Aperçu prototype — accès direct par profil
+        </p>
+        <div style="display:flex; gap:8px;">
+          <a href="gerant/dashboard.html" class="btn btn-outline" style="font-size:12px; padding:10px;">Gérant</a>
+          <a href="apprenant/dashboard.html" class="btn btn-outline" style="font-size:12px; padding:10px;">Apprenant</a>
+          <a href="coach/dashboard.html" class="btn btn-outline" style="font-size:12px; padding:10px;">Coach</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
